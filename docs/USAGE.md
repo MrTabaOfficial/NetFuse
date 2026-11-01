@@ -5,6 +5,7 @@
 - [First start](#first-start)
 - [Network roles](#network-roles)
 - [Combined mode](#combined-mode)
+- [Consoles and other hotspot devices](#consoles-and-other-hotspot-devices)
 - [Rules](#rules)
 - [Connections](#connections)
 - [Downloads](#downloads)
@@ -72,19 +73,74 @@ Turn it on with the big switch on the Dashboard, or from the tray menu.
 Turn Combined mode off with the same switch. NetFuse removes its routes and the
 adapter, and your network works exactly as before.
 
+## Consoles and other hotspot devices
+
+A console (such as a PS5), a TV or another phone keeps working on your PC's **Mobile
+hotspot** while Combined mode is on, and NetFuse can speed up its downloads too. The PC
+needs to be able to run Mobile hotspot, which usually means Wi-Fi. If it can't, NetFuse
+doesn't show these options.
+
+**Getting started**
+
+1. Turn Combined mode on.
+2. On the Dashboard, click **Turn on hotspot** and connect the device to the hotspot
+   (its name and password are in Windows Settings > Network & internet > Mobile
+   hotspot).
+
+You can also turn the hotspot on in Windows Settings. Windows then starts it sharing
+your old network, and NetFuse has to restart it on its own adapter. Devices reconnect
+within a few seconds, but apps on the PC that are downloading at that moment (Steam, for
+example) pause for about 20 seconds. Turning it on from NetFuse avoids that.
+
+**What happens while Combined mode is on**
+
+- Devices on the hotspot go through NetFuse. In **Connections** their traffic is
+  labelled **Hotspot device**.
+- By default they use only the main network, as they would without NetFuse.
+- Windows Settings still shows your old network under "Share my internet connection
+  from". This is expected; leave it as it is.
+- NetFuse turns off IP forwarding on your internet adapters while Combined mode runs
+  (Windows would otherwise send NetFuse's own traffic back into NetFuse) and turns it
+  back on afterwards.
+- When Combined mode turns off, NetFuse puts the hotspot back on your main network. The
+  hotspot stays on.
+
+**Settings > Mobile hotspot**
+
+- **Split downloads of hotspot devices** (off by default): hotspot devices' downloads
+  are split across your networks like apps on the PC. Games, logins and online play stay
+  on the main network. NetFuse explains what happens and asks you to confirm before it
+  turns this on.
+- **Keep the hotspot on** (on by default): while NetFuse shares the hotspot, Windows
+  doesn't turn it off when no device is connected, for example while the console sleeps.
+  Otherwise the hotspot comes back on sharing your old network, NetFuse has to switch it
+  again, and downloads on the PC pause for about 20 seconds. When Combined mode turns
+  off, Windows' own power-saving setting applies again.
+
+**PlayStation downloads:** add the **PlayStation** preset on the Rules screen and turn on
+**Split downloads of hotspot devices**. Game downloads from the console are then fetched
+in parts over all your download networks at once. With NetFuse the PS5 shows NAT type 2.
+
+**Mobile data:** with splitting on, a hotspot device's downloads also use your other
+networks. Console games and updates can be tens of gigabytes. To keep a phone or USB
+modem out, set its role to **Everyday only**, or give it a data limit.
+
+If a device has no internet, turn Combined mode off, or use **Restore network**.
+
 ## Rules
 
-The **Rules** screen has three lists:
+The **Rules** screen has four lists:
 
 | List | Example | Effect |
 |---|---|---|
 | Boost apps | `steam.exe` | Every connection from this program is split |
 | Boost sites | `*.steamcontent.com` | Connections to these sites are split, whatever app opens them |
 | Always main | `login.example.com` | Always the main network; beats every other rule |
+| Accelerate sites | `gst.prod.dl.playstation.net` | Plain HTTP downloads from these sites are fetched in parts over all download networks at once |
 
 - `example.com` and `*.example.com` both include all subdomains. Write `=host.example.com`
   to match only that exact host.
-- **Presets** add ready-made rules for Steam, Epic Games and torrent clients.
+- **Presets** add ready-made rules for Steam, Epic Games, PlayStation and torrent clients.
 - **Test a connection** shows which rule would decide for an app, site and port.
 
 Rules are checked in this order, and the first match decides:
@@ -157,7 +213,14 @@ downloads together, so servers aren't overloaded.
 - **Total download limit** and **Slow mode** (2 MB/s for everything, for example while
   someone else needs the connection).
 - **Downloads:** folder, how many run at once, stream mode, connections per server.
+- **Mobile hotspot:** **Split downloads of hotspot devices** and **Keep the hotspot on**
+  (see [Consoles and other hotspot devices](#consoles-and-other-hotspot-devices)). Only
+  shown if this PC can run Mobile hotspot.
 - **Theme:** System, Dark or Light.
+- **Debug mode:** writes detailed logs and adds a **Developer** screen to the sidebar.
+  It shows which app uses which network, the NAT table, connection details, the download
+  accelerator, hotspot and forwarding state, and the live log. Turn it on when you
+  report a problem.
 - **About:** version, license and third-party notices.
 - **Restore network:** see below.
 
@@ -186,7 +249,9 @@ If the internet stops working, try these in order:
    ```
 5. Restart the computer.
 
-NetFuse never changes your adapters' own settings, DNS or firewall.
+NetFuse doesn't touch your DNS servers or firewall. What it changes while Combined mode
+is on (its routes, and IP forwarding while Mobile hotspot is on) is undone when
+Combined mode turns off, also on the next start after a crash.
 
 ## Questions
 
@@ -218,6 +283,28 @@ that a website opens on the phone. Wi-Fi to the phone is often more reliable tha
 **Does NetFuse work with a VPN?**
 If a VPN holds the default route, NetFuse won't start Combined mode. Turn the VPN off
 first. The downloader works either way.
+
+**An Epic Games download uses only one network.**
+Epic's installer fetches the whole game through one encrypted connection, and one
+connection always uses one network. Epic's config files don't change this: the installer
+picks this mode for every download request itself. With the **Epic** preset, NetFuse puts it on your
+fastest download network. If you added the preset before 1.2.0, click **Epic** on the
+Rules screen again.
+
+**Steam's speed jumps up and down, or one network sits idle.**
+Steam keeps a few connections for a whole download. When some are much slower than the
+others (for example on a line that is also busy with a console), Steam lets the fast
+ones wait. Give Steam a line of its own: set the line your console and browsing use to
+**Everyday only** and the other to **Downloads only**.
+
+**My Steam download stops for a few seconds when I turn on the hotspot.**
+Turn the hotspot on with **Turn on hotspot** on the Dashboard instead of in Windows, and
+leave **Keep the hotspot on** on. Turned on in Windows, the hotspot first shares your old
+network, and switching it to NetFuse looks like a network change to Steam.
+
+**Where do I find more help, or report a problem?**
+NetFuse has a **Help & FAQ** screen with search. Its **Report a problem** section
+collects what's needed (Debug mode, system info, logs) and opens a GitHub issue.
 
 **Windows says "Windows protected your PC" or blocks the installer.**
 The installer isn't code-signed yet. Click **More info**, then **Run anyway**. With

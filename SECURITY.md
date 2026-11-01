@@ -48,12 +48,22 @@ So you can judge the risk for yourself:
   on NetFuse's own adapter, which disappears when Combined mode stops). It removes the routes when you
   turn it off, when NetFuse quits, when Windows signs out or shuts down, and on the
   next start after a crash.
+- **With Mobile hotspot on**, Combined mode also turns off IP forwarding on your internet
+  adapters (Windows turns it on for the hotspot, and then sends NetFuse's own traffic
+  back into NetFuse), restarts the hotspot so it shares NetFuse's adapter, and, with
+  **Keep the hotspot on**, pauses Windows' "turn off when no devices are connected"
+  timer. All three are put back when Combined mode stops, also on the next start after
+  a crash.
 - **App detection** reads Windows' table of open connections to find which program
   owns each one, so rules like "Boost steam.exe" work. It doesn't read other
   programs' memory or files.
 - **Rules by site** read the site name from the start of a connection (the TLS
   "server name", the HTTP Host header, or an earlier DNS answer). Traffic is passed on
   unchanged and isn't stored. NetFuse doesn't decrypt HTTPS.
+- **Accelerate sites** (off unless you add a site or the PlayStation preset): a plain
+  HTTP download from such a site is fetched from the same server as several range
+  requests over your networks and handed back to the app in order, byte for byte the
+  same file. HTTPS is never touched.
 - **Start with Windows** creates a Task Scheduler task named `NetFuse` that starts the
   app at sign-in. Turning the setting off deletes the task.
 - **No listening ports.** NetFuse doesn't accept connections from the network.

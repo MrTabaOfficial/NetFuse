@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.2.0 (1 November 2026)
+
+**New: consoles and other devices on your Mobile hotspot.** A PS5, Xbox, TV or another
+phone on the PC's Mobile hotspot keeps working while Combined mode is on, and NetFuse
+can speed up its downloads.
+
+- **Turn on hotspot** on the Dashboard starts the hotspot right on NetFuse. Turned on in
+  Windows, the hotspot first shares the old network and has to be switched, which makes
+  apps such as Steam pause their downloads for about 20 seconds.
+- Settings > Mobile hotspot (shown only if the PC can run one): **Split downloads of
+  hotspot devices** (off by default; off, they use only the main network) and **Keep
+  the hotspot on** (on by default; Windows doesn't switch it off while a console
+  sleeps).
+- Rules: a new **Accelerate sites** list and a **PlayStation** preset. Plain HTTP
+  downloads from these sites are fetched in parts over every download network at once,
+  even when the app uses a single connection.
+- NAT type 2 on PlayStation through Combined mode: one outside UDP port per app port,
+  reachable by every peer. Games and calls on the PC benefit too.
+- Connections labels these devices' traffic **Hotspot device**.
+
+**New: Help & FAQ** in the sidebar, with search, tips, and a **Report a problem** guide
+(Debug mode, system info without IP addresses, logs, GitHub issue).
+
+**New: Debug mode** (Settings > App): detailed logs and a **Developer** screen with live
+usage per app and network, the NAT table, connection details, the accelerator, hotspot
+and forwarding state, and the log.
+
+**Modified**
+
+- Combined mode runs on NetFuse's own network stack, with large TCP windows, so fast
+  downloads can use the full speed of your lines.
+
+**Fixed**
+
+- With Mobile hotspot on, turning on Combined mode could take the PC offline, because
+  Windows sent NetFuse's own traffic back into NetFuse. NetFuse now turns off IP
+  forwarding on your internet adapters while Combined mode runs and turns it back on
+  afterwards.
+- Epic Games downloads weren't split: the game data comes from Epic's install helper
+  (`EpicOnlineServicesInstallHelper.exe`), which the Epic preset didn't include. If you
+  added the Epic preset before, click **Epic** on the Rules screen again.
+- A network with only idle connections (for example the Epic launcher's background
+  connections) could get almost no new connections for several minutes.
+
 ## 1.1.0 (26 October 2026)
 
 **New: network roles.** Each network card has a role: Everyday + downloads, Everyday

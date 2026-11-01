@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MrTabaOfficial/NetFuse/releases/latest"><b>Download NetFuse 1.1.0</b></a> ·
+  <a href="https://github.com/MrTabaOfficial/NetFuse/releases/latest"><b>Download NetFuse 1.2.0</b></a> ·
   <a href="docs/USAGE.md">User guide</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
@@ -45,7 +45,9 @@
 
 **Rules**
 - Boost apps (`steam.exe`), boost sites (`*.steamcontent.com`) and always-main sites.
-- Ready-made presets for Steam, Epic Games and torrent clients.
+- Ready-made presets for Steam, Epic Games, PlayStation and torrent clients.
+- Accelerate sites: plain HTTP downloads (such as PS5 games) fetched in parts over every
+  network at once, even when the app uses a single connection.
 - A "test a connection" box that shows which rule would decide, and why.
 - One-click rules from the live connection list: **Boost this app**, **Always main for
   this site**.
@@ -63,6 +65,17 @@
 - A 2-minute speed chart stacked by network.
 - Connections screen: every busy connection's app, site, network and route.
 - Download details: speed per network and a block map colored by network.
+- **Help & FAQ** with search, and a guide to reporting a problem.
+- **Debug mode** with a Developer screen: usage per app, NAT table, connection details
+  and the live log.
+
+**Consoles and hotspot devices**
+- A PS5, Xbox, TV or phone on your PC's Mobile hotspot keeps working in Combined mode,
+  with NAT type 2 on PlayStation.
+- Optionally splits their downloads across your networks; online play stays on the main
+  network.
+- **Turn on hotspot** on the Dashboard, and a hotspot that stays on while the console
+  sleeps.
 
 **Network roles**
 - Give each network a job: **Everyday + downloads**, **Everyday only**, **Downloads only**
@@ -79,8 +92,9 @@
 - Rename and color your networks.
 
 **Safe and tidy**
-- Never changes your adapters, DNS or default routes; adds two routes only while
-  Combined mode is on.
+- Never changes your DNS or default routes; adds two routes only while Combined mode is
+  on. With Mobile hotspot on, it also turns off IP forwarding on your internet adapters
+  while Combined mode runs, and turns it back on afterwards.
 - Cleans up when you turn it off, quit, sign out or shut down, and after a crash.
 - **Restore network** in Settings and in the tray menu.
 - Tray icon, start with Windows, light and dark theme.
@@ -97,12 +111,12 @@
 
 ## Install
 
-1. Download `NetFuse_1.1.0_x64-setup.exe` (or `NetFuse_1.1.0_x64_en-US.msi`) from the
+1. Download `NetFuse_1.2.0_x64-setup.exe` (or `NetFuse_1.2.0_x64_en-US.msi`) from the
    [latest release](https://github.com/MrTabaOfficial/NetFuse/releases/latest).
 2. Optional but recommended: check the download against `SHA256SUMS.txt` from the same
    release:
    ```powershell
-   Get-FileHash .\NetFuse_1.1.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\NetFuse_1.2.0_x64-setup.exe -Algorithm SHA256
    ```
 3. Run the installer and accept the license. The installers are not code-signed yet,
    so Windows SmartScreen may say "Windows protected your PC": click **More info**,
