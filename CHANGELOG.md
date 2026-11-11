@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.3.0 (11 November 2026)
+
+**New: every line is used, however many and however slow.** Downloads through
+**Accelerate sites** (PS5 games, for example) are now fetched by one engine per file
+that keeps all your download networks busy at once.
+
+- The fastest network fetches the parts the console needs next. Slower networks fetch
+  parts further ahead, so theirs are there in time: a weak phone adds its speed instead
+  of making the console wait. The same rule applies to any number of lines.
+- Each network fetches as many parts at once as fill it: 4 to start, up to 24 on fast
+  lines, fewer when its parts take over a second.
+- Nothing is fetched twice. A console's two connections share one engine, also when they
+  go to two different servers for the same file or ask for pieces out of order.
+
+**New**
+
+- **War Thunder** preset on the Rules screen, for games downloaded by the Gaijin
+  launcher.
+- Help & FAQ: "War Thunder and other Gaijin launcher downloads" and "Do slow or weak
+  lines help a console download, or hold it up?"
+- The log file stops growing at 20 MB; the older part is kept as `netfuse.old.log`.
+
+**Fixed**
+
+- A fast network could get almost no new connections for ten minutes after it carried
+  one slow server, because NetFuse took that server's speed for the network's. Apps with
+  few connections, such as War Thunder's launcher, then downloaded over one line.
+- Console downloads pulsed at a few MB/s when one of the download networks was very
+  slow, and were slower on files whose pieces don't start on a whole megabyte.
+- With several networks connected, NetFuse restarted the Mobile hotspot every minute or
+  two: it read Windows' "in transition" as "turned off". Each restart paused Steam and
+  dropped the console.
+- A hotspot turned off and on again within a few seconds left its devices without
+  internet until Combined mode was restarted.
+- After a few seconds of overload every connection could be cut off until Combined mode
+  was restarted.
+- A connection whose app stopped reading for more than about 1.5 seconds started again
+  from almost no speed.
+- A game's or call's UDP port stayed on a network that had been unplugged, and UDP
+  packets without a checksum were dropped.
+- A network's role, name, color or the main network could be undone by the next change
+  in Settings.
+- While renaming a network on the Dashboard the cursor left the name field, and Space or
+  Enter then closed the dialog.
+- Downloads: **Remove from the list** did nothing visible, and finished downloads kept
+  showing a speed.
+
 ## 1.2.0 (1 November 2026)
 
 **New: consoles and other devices on your Mobile hotspot.** A PS5, Xbox, TV or another

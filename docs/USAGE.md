@@ -121,6 +121,11 @@ example) pause for about 20 seconds. Turning it on from NetFuse avoids that.
 **Split downloads of hotspot devices**. Game downloads from the console are then fetched
 in parts over all your download networks at once. With NetFuse the PS5 shows NAT type 2.
 
+**Slow or weak lines:** every download network takes part, however many you have. The
+fastest fetches the parts the console needs next; a slower one fetches parts further
+ahead, so they are there by the time the console reaches them. A weak phone therefore
+adds its speed instead of holding the console up, and there is no need to take it out.
+
 **Mobile data:** with splitting on, a hotspot device's downloads also use your other
 networks. Console games and updates can be tens of gigabytes. To keep a phone or USB
 modem out, set its role to **Everyday only**, or give it a data limit.
@@ -140,7 +145,8 @@ The **Rules** screen has four lists:
 
 - `example.com` and `*.example.com` both include all subdomains. Write `=host.example.com`
   to match only that exact host.
-- **Presets** add ready-made rules for Steam, Epic Games, PlayStation and torrent clients.
+- **Presets** add ready-made rules for Steam, Epic Games, PlayStation, War Thunder and
+  torrent clients.
 - **Test a connection** shows which rule would decide for an app, site and port.
 
 Rules are checked in this order, and the first match decides:
@@ -290,6 +296,14 @@ connection always uses one network. Epic's config files don't change this: the i
 picks this mode for every download request itself. With the **Epic** preset, NetFuse puts it on your
 fastest download network. If you added the preset before 1.2.0, click **Epic** on the
 Rules screen again.
+
+**How do I speed up War Thunder or another Gaijin launcher download?**
+Click the **War Thunder** preset on the Rules screen, turn Combined mode on and start the
+download. If it was already running, pause and resume it in the launcher: connections
+opened before the rule existed stay where they are. The launcher downloads from a handful
+of servers, one connection each, and stops looking for more once it reaches about
+8 MB/s, so expect a faster and steadier download than on one line, not the sum of all
+your lines.
 
 **Steam's speed jumps up and down, or one network sits idle.**
 Steam keeps a few connections for a whole download. When some are much slower than the

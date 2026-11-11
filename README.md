@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MrTabaOfficial/NetFuse/releases/latest"><b>Download NetFuse 1.2.0</b></a> ·
+  <a href="https://github.com/MrTabaOfficial/NetFuse/releases/latest"><b>Download NetFuse 1.3.0</b></a> ·
   <a href="docs/USAGE.md">User guide</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
@@ -45,9 +45,11 @@
 
 **Rules**
 - Boost apps (`steam.exe`), boost sites (`*.steamcontent.com`) and always-main sites.
-- Ready-made presets for Steam, Epic Games, PlayStation and torrent clients.
+- Ready-made presets for Steam, Epic Games, PlayStation, War Thunder and torrent clients.
 - Accelerate sites: plain HTTP downloads (such as PS5 games) fetched in parts over every
-  network at once, even when the app uses a single connection.
+  network at once, even when the app uses a single connection. Fast lines fetch what is
+  needed next and slow lines fetch further ahead, so every line adds speed, however many
+  you have.
 - A "test a connection" box that shows which rule would decide, and why.
 - One-click rules from the live connection list: **Boost this app**, **Always main for
   this site**.
@@ -73,7 +75,7 @@
 - A PS5, Xbox, TV or phone on your PC's Mobile hotspot keeps working in Combined mode,
   with NAT type 2 on PlayStation.
 - Optionally splits their downloads across your networks; online play stays on the main
-  network.
+  network. A weak phone line adds its speed without holding the console up.
 - **Turn on hotspot** on the Dashboard, and a hotspot that stays on while the console
   sleeps.
 
@@ -111,12 +113,12 @@
 
 ## Install
 
-1. Download `NetFuse_1.2.0_x64-setup.exe` (or `NetFuse_1.2.0_x64_en-US.msi`) from the
+1. Download `NetFuse_1.3.0_x64-setup.exe` (or `NetFuse_1.3.0_x64_en-US.msi`) from the
    [latest release](https://github.com/MrTabaOfficial/NetFuse/releases/latest).
 2. Optional but recommended: check the download against `SHA256SUMS.txt` from the same
    release:
    ```powershell
-   Get-FileHash .\NetFuse_1.2.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\NetFuse_1.3.0_x64-setup.exe -Algorithm SHA256
    ```
 3. Run the installer and accept the license. The installers are not code-signed yet,
    so Windows SmartScreen may say "Windows protected your PC": click **More info**,
@@ -131,7 +133,8 @@
 2. **Optional: give your networks roles.** Use the menu at the bottom of each network
    card, for example Ethernet **Everyday only** and Wi-Fi **Downloads only**.
 3. **Add rules** on the **Rules** screen. The quickest start is a preset (**Steam**,
-   **Epic** or **Torrent**), or add an app such as `steam.exe` under **Boost apps**.
+   **Epic**, **War Thunder** or **Torrent**), or add an app such as `steam.exe` under
+   **Boost apps**.
 4. **Turn on Combined mode** with the big switch on the Dashboard, or from the tray
    menu.
 5. **Start your download** in Steam or another boosted app. On **Connections** you see
@@ -202,7 +205,7 @@ What's inside:
 |---|---|
 | Network engine and downloader | Rust, with the Tokio asynchronous runtime |
 | Virtual network adapter | Wintun, through tun-rs |
-| Turning packets back into connections | ipstack, a TCP/UDP stack that runs inside NetFuse |
+| Turning packets back into connections | NetFuse's own TCP/UDP stack, running inside the app |
 | One network per connection | Sockets pinned to one adapter (`IP_UNICAST_IF`) |
 | Routes and app detection | The Windows IP Helper API and connection tables, without calling command-line tools |
 | Site names for rules | NetFuse's own parser for the TLS server name and the HTTP Host header |
@@ -211,9 +214,10 @@ What's inside:
 | Desktop app, tray, start at sign-in | Tauri 2, in Rust |
 | Interface | React and TypeScript, with charts drawn by NetFuse itself |
 
-**Tested.** About 100 automated tests cover network selection, the downloader
+**Tested.** About 150 automated tests cover network selection, the downloader
 (byte-for-byte file checks, resume, changed files), rule order, site detection from
-real TLS handshakes, the speed limits and the relay. A separate Linux test bed with two
+real TLS handshakes, the speed limits, the network stack, the relay and the accelerator
+(up to five lines fetching one file, byte for byte). A separate Linux test bed with two
 simulated internet providers checks Combined mode end to end, including recovery after
 the process is killed.
 
