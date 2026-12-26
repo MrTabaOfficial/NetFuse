@@ -33,6 +33,15 @@ A network shows **No internet** when NetFuse's health check can't get through it
 then nothing is split onto it. A phone hotspot without mobile data looks connected in
 Windows but shows up here as having no internet.
 
+Two cards can appear above the networks:
+
+- **Found on this PC** lists the launchers NetFuse knows and has no rules for yet (Steam,
+  Epic Games, Rockstar, War Thunder, torrent clients). **Set them up** adds their presets.
+- **This download could use all your networks** appears when a program downloads over
+  several connections but uses only the main network. **Spread it** adds its download
+  site to **Boost sites**, and the running download follows by itself. **Not now** hides
+  the card until the next start, **Never for this site** for good.
+
 ## Network roles
 
 Each network has a role, chosen with the menu on its card or in Settings > Networks:
@@ -48,6 +57,10 @@ Each network has a role, chosen with the menu on its card or in Settings > Netwo
 **Everyday only** and Wi-Fi to **Downloads only**, then turn on Combined mode. Steam and
 other boosted downloads use Wi-Fi only, and Chrome, Discord and games use Ethernet only.
 
+- A changed role applies right away. Connections on a network that may no longer carry
+  them are closed, and their programs connect again on another network.
+- If a change would leave no network for everyday traffic, NetFuse warns you first,
+  because browsing, games and calls would stop.
 - Roles are strict. If the download network drops (a hotspot losing signal), boosted
   downloads wait and continue on it when it's back, instead of moving to Ethernet for
   the rest of the download.
@@ -69,6 +82,9 @@ Turn it on with the big switch on the Dashboard, or from the tray menu.
 - Everything else uses the **main network**, as without NetFuse.
 - Addresses on a network's own local network (your router, a NAS, a printer) always
   go through that network.
+- If NetFuse's adapter stops by itself, NetFuse cleans up and turns Combined mode on
+  again. If that happens three times within two minutes, it stays off and the Dashboard
+  shows why.
 
 Turn Combined mode off with the same switch. NetFuse removes its routes and the
 adapter, and your network works exactly as before.
@@ -145,8 +161,11 @@ The **Rules** screen has four lists:
 
 - `example.com` and `*.example.com` both include all subdomains. Write `=host.example.com`
   to match only that exact host.
-- **Presets** add ready-made rules for Steam, Epic Games, PlayStation, War Thunder and
-  torrent clients.
+- **Presets** add ready-made rules for Steam, Epic Games, Rockstar, PlayStation, War
+  Thunder and torrent clients. The Epic preset also turns on **Epic Games: download over
+  plain HTTP** (see [Questions](#questions)).
+- A running download follows a changed rule within a few seconds. Only a download that
+  was started before Combined mode was turned on has to be paused and resumed once.
 - **Test a connection** shows which rule would decide for an app, site and port.
 
 Rules are checked in this order, and the first match decides:
@@ -176,6 +195,9 @@ Hover a row for quick rules:
 
 - ⚡ **Boost this app**
 - 🛡 **Always main for this site**
+
+A download marked **one connection: one network** runs through a single connection, so it
+can't be spread.
 
 A connection whose app shows as *unknown* closed before NetFuse could look it up. It
 uses the main network.
@@ -218,11 +240,18 @@ downloads together, so servers aren't overloaded.
   network with allowance left takes over.
 - **Total download limit** and **Slow mode** (2 MB/s for everything, for example while
   someone else needs the connection).
-- **Downloads:** folder, how many run at once, stream mode, connections per server.
+- **Downloads screen:** folder, how many run at once, streams per network, connections per
+  server. These apply only to NetFuse's own Downloads screen, not to Steam, Epic or other
+  programs.
 - **Mobile hotspot:** **Split downloads of hotspot devices** and **Keep the hotspot on**
   (see [Consoles and other hotspot devices](#consoles-and-other-hotspot-devices)). Only
   shown if this PC can run Mobile hotspot.
+- **Game launchers:** **Epic Games: download over plain HTTP** (see
+  [Questions](#questions)).
 - **Theme:** System, Dark or Light.
+- **Updates:** **Check for updates** asks GitHub which version is the newest and shows its
+  release notes. **Check for updates at start** (off by default) does that once each time
+  NetFuse starts. Nothing is downloaded or installed by itself.
 - **Debug mode:** writes detailed logs and adds a **Developer** screen to the sidebar.
   It shows which app uses which network, the NAT table, connection details, the download
   accelerator, hotspot and forwarding state, and the live log. Turn it on when you
@@ -267,6 +296,19 @@ that open many connections (Steam, most game launchers, torrent clients) get fas
 Combined mode because their connections are spread. For a single big file, use the
 built-in downloader, which splits the file itself.
 
+**Which launchers and downloads can NetFuse combine?**
+
+- **Uses all your networks (tested):** Steam, Rockstar Games Launcher, Epic Games, and a
+  PS5 on this PC's Mobile hotspot, each with its preset; and any direct link in the
+  Downloads screen, if its server lets a file be fetched in parts. War Thunder and other
+  Gaijin launchers get faster than on one line, but not the sum of all lines.
+- **Should work, not measured:** torrent clients with the Torrent preset, and other
+  programs that open several connections.
+- **One network only:** Arma Reforger mods, Epic Games without its preset, and normal
+  browser downloads.
+- **Not tested:** EA app, Ubisoft Connect, Battle.net, Xbox app, Microsoft Store, GOG
+  Galaxy, Riot.
+
 **Does Combined mode have to be on?**
 For Steam, launchers, browsers and every other app: yes. Without it, NetFuse doesn't
 touch other apps' traffic. NetFuse's own Downloads screen works either way.
@@ -291,16 +333,27 @@ If a VPN holds the default route, NetFuse won't start Combined mode. Turn the VP
 first. The downloader works either way.
 
 **An Epic Games download uses only one network.**
-Epic's installer fetches the whole game through one encrypted connection, and one
-connection always uses one network. Epic's config files don't change this: the installer
-picks this mode for every download request itself. With the **Epic** preset, NetFuse puts it on your
-fastest download network. If you added the preset before 1.2.0, click **Epic** on the
-Rules screen again.
+Epic's installer normally fetches the whole game through one encrypted connection, and one
+connection always uses one network. To change that:
+
+1. Click **Epic** on the Rules screen, also if you added the preset in an earlier version.
+2. Quit the Epic Games Launcher from its tray icon and open it again.
+3. Start the download with Combined mode on.
+
+The preset turns on **Settings > Game launchers > Epic Games: download over plain HTTP**.
+NetFuse then keeps a few lines in the launcher's own config file, and Epic's installer
+downloads through four connections that NetFuse can spread. Game files travel
+unencrypted, as Steam's do; the launcher still checks every file, and sign-in and the
+store stay encrypted. Turn the switch off and NetFuse takes its lines out again.
+
+**A Rockstar Games Launcher download uses only one network.**
+Click the **Rockstar** preset on the Rules screen. A download that is already running
+follows by itself.
 
 **How do I speed up War Thunder or another Gaijin launcher download?**
 Click the **War Thunder** preset on the Rules screen, turn Combined mode on and start the
-download. If it was already running, pause and resume it in the launcher: connections
-opened before the rule existed stay where they are. The launcher downloads from a handful
+download. One that is already running follows by itself; only if it was started before
+Combined mode was on, pause and resume it once. The launcher downloads from a handful
 of servers, one connection each, and stops looking for more once it reaches about
 8 MB/s, so expect a faster and steadier download than on one line, not the sum of all
 your lines.
@@ -328,3 +381,6 @@ Smart App Control on, Windows blocks unsigned apps completely.
 
 Uninstall NetFuse from Windows Settings > Apps. To remove your settings, download list
 and logs too, delete `%APPDATA%\NetFuse`.
+
+If you used the Epic preset, first turn off **Epic Games: download over plain HTTP** in
+Settings > Game launchers, so NetFuse takes its lines out of the launcher's config.

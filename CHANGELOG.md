@@ -1,5 +1,56 @@
 # Changelog
 
+## 1.4.0 (27 December 2026)
+
+**New: NetFuse sets itself up, and tells you what it can do.**
+
+- **Found on this PC**: the Dashboard lists the launchers it finds (Steam, Epic Games,
+  Rockstar, War Thunder, torrent clients) and adds their rules with one click.
+- **This download could use all your networks**: when a program downloads over several
+  connections on one network, the Dashboard offers to spread them. **Spread it** adds
+  the rule, and the running download follows by itself.
+- A download that can't be spread is marked **one connection: one network** on the
+  Connections screen.
+- Help & FAQ: "Which launchers and downloads can NetFuse combine?", with what was
+  tested, what stays on one line and what wasn't tested.
+
+**New**
+
+- **Epic Games** downloads use all your networks. The Epic preset now switches Epic's
+  launcher to plain HTTP downloads, which use four connections instead of one. Restart
+  the launcher once after adding it. Game files then travel unencrypted, as Steam's do;
+  sign-in and the store stay encrypted. The switch is in Settings > Game launchers.
+- **Rockstar** preset, for games downloaded by the Rockstar Games Launcher.
+- **Check for updates** in Settings > App, and an optional check at start (off by
+  default). Nothing is downloaded or installed by itself.
+- A warning before a role change that would leave no network for browsing, games and
+  calls.
+
+**Modified**
+
+- Running downloads follow a changed rule, role or speed limit within seconds. Before,
+  they had to be paused and resumed, or Combined mode turned off and on.
+- NetFuse remembers for three days how fast each network can be, so a fast line gets its
+  share of connections from the start of a download.
+- **Accelerate sites** fetches exactly what a program on this PC asks for, and nothing
+  ahead of it. Consoles on the hotspot are served as before.
+- Settings > Downloads is now called **Downloads screen**, because its settings apply
+  only to NetFuse's own downloader.
+
+**Fixed**
+
+- Downloads with few connections, or with connections that are often replaced (Epic,
+  Rockstar), could leave one network half used or empty for seconds at a time.
+- Connections opened at the same moment could all go to the same network.
+- A network with a speed limit was given connections as if it had none.
+- If NetFuse's adapter stopped by itself, the window kept saying "on" while every
+  connection hung. Combined mode now cleans up and starts again by itself.
+- When another network became the main one, name lookups kept going to the old one's DNS
+  server, and websites could stop loading.
+- With some routers, NetFuse's own name lookups often failed, and the Downloads screen
+  could then not find a server.
+- A possible crash when NetFuse asked Windows for the Mobile hotspot's state.
+
 ## 1.3.0 (11 November 2026)
 
 **New: every line is used, however many and however slow.** Downloads through

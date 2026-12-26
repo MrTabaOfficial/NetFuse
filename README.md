@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/MrTabaOfficial/NetFuse/releases/latest"><b>Download NetFuse 1.3.0</b></a> ·
+  <a href="https://github.com/MrTabaOfficial/NetFuse/releases/latest"><b>Download NetFuse 1.4.0</b></a> ·
   <a href="docs/USAGE.md">User guide</a> ·
   <a href="SECURITY.md">Security</a> ·
   <a href="PRIVACY.md">Privacy</a> ·
@@ -45,7 +45,10 @@
 
 **Rules**
 - Boost apps (`steam.exe`), boost sites (`*.steamcontent.com`) and always-main sites.
-- Ready-made presets for Steam, Epic Games, PlayStation, War Thunder and torrent clients.
+- Ready-made presets for Steam, Epic Games, Rockstar, PlayStation, War Thunder and
+  torrent clients. NetFuse finds the launchers on your PC and offers to set them up.
+- Offers to spread a download that could use all your networks but doesn't.
+- Running downloads follow a changed rule by themselves.
 - Accelerate sites: plain HTTP downloads (such as PS5 games) fetched in parts over every
   network at once, even when the app uses a single connection. Fast lines fetch what is
   needed next and slow lines fetch further ahead, so every line adds speed, however many
@@ -84,6 +87,7 @@
   or **Not used**.
 - For example Ethernet for browsing, games and calls, and a phone hotspot only for
   downloads, so a big Steam download never slows down your browsing line.
+- A changed role applies right away, also to connections that are already open.
 - Roles are strict: if the download network drops, downloads wait for it instead of
   moving onto your everyday network.
 
@@ -100,7 +104,8 @@
 - Cleans up when you turn it off, quit, sign out or shut down, and after a crash.
 - **Restore network** in Settings and in the tray menu.
 - Tray icon, start with Windows, light and dark theme.
-- No telemetry, no accounts, no ads.
+- No telemetry, no accounts, no ads. Checks for updates only when you ask, or at start if
+  you turn that on.
 
 > NetFuse helps when your connections are really separate, for example home fibre plus
 > a phone. Two adapters on the same router don't add speed.
@@ -113,12 +118,12 @@
 
 ## Install
 
-1. Download `NetFuse_1.3.0_x64-setup.exe` (or `NetFuse_1.3.0_x64_en-US.msi`) from the
+1. Download `NetFuse_1.4.0_x64-setup.exe` (or `NetFuse_1.4.0_x64_en-US.msi`) from the
    [latest release](https://github.com/MrTabaOfficial/NetFuse/releases/latest).
 2. Optional but recommended: check the download against `SHA256SUMS.txt` from the same
    release:
    ```powershell
-   Get-FileHash .\NetFuse_1.3.0_x64-setup.exe -Algorithm SHA256
+   Get-FileHash .\NetFuse_1.4.0_x64-setup.exe -Algorithm SHA256
    ```
 3. Run the installer and accept the license. The installers are not code-signed yet,
    so Windows SmartScreen may say "Windows protected your PC": click **More info**,
@@ -132,9 +137,10 @@
    change it.
 2. **Optional: give your networks roles.** Use the menu at the bottom of each network
    card, for example Ethernet **Everyday only** and Wi-Fi **Downloads only**.
-3. **Add rules** on the **Rules** screen. The quickest start is a preset (**Steam**,
-   **Epic**, **War Thunder** or **Torrent**), or add an app such as `steam.exe` under
-   **Boost apps**.
+3. **Add rules.** If the Dashboard shows **Found on this PC**, click **Set them up**.
+   Otherwise open the **Rules** screen and click a preset (**Steam**, **Epic**,
+   **Rockstar**, **War Thunder** or **Torrent**), or add an app such as `steam.exe` under
+   **Boost apps**. After the Epic preset, restart the Epic Games Launcher once.
 4. **Turn on Combined mode** with the big switch on the Dashboard, or from the tray
    menu.
 5. **Start your download** in Steam or another boosted app. On **Connections** you see
@@ -171,6 +177,19 @@ built-in downloader goes further and splits **one file** into blocks fetched ove
 different networks.
 
 ![Whole connections versus one file in blocks](docs/images/connections-vs-blocks.png)
+
+| Download | Uses all your networks? |
+|---|---|
+| Steam, with its preset | Yes |
+| Rockstar Games Launcher, with its preset | Yes |
+| Epic Games, with its preset | Yes, over four connections, which don't always fill every line |
+| War Thunder and other Gaijin launchers, with the preset | Faster than one line, not the sum of all lines |
+| PS5 on this PC's Mobile hotspot, with the PlayStation preset | Yes, once **Split downloads of hotspot devices** is on |
+| A direct link in the Downloads screen | Yes, if the server allows a file to be fetched in parts |
+| Torrent clients, with the Torrent preset | Should, not measured |
+| Arma Reforger mods | No, one encrypted connection |
+| A normal browser download | No, one connection: paste the link into Downloads instead |
+| EA app, Ubisoft Connect, Battle.net, Xbox app, Microsoft Store, GOG Galaxy, Riot | Not tested |
 
 ## If the internet stops working
 
@@ -214,7 +233,8 @@ What's inside:
 | Desktop app, tray, start at sign-in | Tauri 2, in Rust |
 | Interface | React and TypeScript, with charts drawn by NetFuse itself |
 
-**Tested.** About 150 automated tests cover network selection, the downloader
+**Tested.** About 200 automated tests cover network selection (including simulated
+downloads over many mixes of fast and slow lines), the downloader
 (byte-for-byte file checks, resume, changed files), rule order, site detection from
 real TLS handshakes, the speed limits, the network stack, the relay and the accelerator
 (up to five lines fetching one file, byte for byte). A separate Linux test bed with two
